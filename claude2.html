@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rafael Zottesso — Docente & Desenvolvedor</title>
+
+  <!-- Google Fonts: Outfit (display) + Nunito Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,500;0,6..12,600;1,6..12,300&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <style>
+    /* ──────────────────────────────────────────
+       DESIGN TOKENS
+    ────────────────────────────────────────── */
+    :root {
+      --bs-primary:     #084d6e;
+      --bs-primary-rgb: 8,77,110;
+      --bs-success:     #2f4f4f;
+      --bs-success-rgb: 47,79,79;
+      --bs-info:        #fafad2;
+      --bs-info-rgb:    250,250,210;
+
+      --clr-deep:       #084d6e;
+      --clr-forest:     #2f4f4f;
+      --clr-cream:      #fafad2;
+      --clr-sky:        #c8e6f2;
+      --clr-sand:       #f0ead6;
+      --clr-mist:       #e8f4f8;
+      --clr-dark:       #0a1a24;
+      --clr-mid:        #1a3a4a;
+      --clr-accent:     #1a8fc1;
+      --clr-warm:       #d4a853;
+
+      --font-display:   'Outfit', sans-serif;
+      --font-body:      'Nunito Sans', sans-serif;
+
+      --radius-lg:      1.25rem;
+      --radius-xl:      2rem;
+      --transition:     0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ──────────────────────────────────────────
+       BASE
+    ────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; font-size: 17px; }
+
+    body {
+      font-family: var(--font-body);
+      background: #f7f9fa;
+      color: var(--clr-dark);
+      line-height: 1.7;
+      overflow-x: hidden;
+      font-size: 1rem;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* ──────────────────────────────────────────
+       NAVBAR
+    ────────────────────────────────────────── */
+    .navbar {
+      background: rgba(8,77,110,0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 0.9rem 0;
+    }
+    .navbar-brand {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--clr-cream) !important;
+      letter-spacing: -0.01em;
+    }
+    .navbar-brand span {
+      color: var(--clr-warm);
+    }
+    .nav-link {
+      color: rgba(250,250,210,0.75) !important;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color var(--transition);
+      padding: 0.4rem 1rem !important;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--clr-cream) !important; }
+    .navbar-toggler { border-color: rgba(250,250,210,0.3); }
+    .navbar-toggler-icon { filter: invert(1); }
+
+    /* ──────────────────────────────────────────
+       HERO
+    ────────────────────────────────────────── */
+    .hero {
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(26,143,193,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 10% 80%, rgba(47,79,79,0.25) 0%, transparent 55%),
+        linear-gradient(135deg, #0a1a24 0%, #084d6e 50%, #0d3d5a 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(250,250,210,0.04) 1px, transparent 1px),
+        radial-gradient(circle at 80% 80%, rgba(250,250,210,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(250,250,210,0.1);
+      border: 1px solid rgba(250,250,210,0.2);
+      color: var(--clr-cream);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge .dot {
+      width: 6px; height: 6px;
+      background: var(--clr-warm);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+    .hero-title {
+      font-size: clamp(3rem, 6.5vw, 3.8rem);
+      font-family: var(--font-display);
+      font-weight: 800;
+      color: var(--clr-cream);
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title em {
+      color: var(--clr-warm);
+      font-style: normal;
+    }
+    .hero-sub {
+      font-size: 1.15rem;
+      color: rgba(250,250,210,0.7);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .btn-hero-primary {
+      background: var(--clr-cream);
+      color: var(--clr-deep);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.8rem 2rem;
+      border-radius: 100px;
+      border: none;
+      transition: all var(--transition);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .btn-hero-primary:hover {
+      background: var(--clr-warm);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(212,168,83,0.35);
+    }
+    .btn-hero-ghost {
+      background: transparent;
+      color: var(--clr-cream);
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 0.8rem 2rem;
+      border-radius: 100px;
+      border: 1px solid rgba(250,250,210,0.3);
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+    .btn-hero-ghost:hover {
+      background: rgba(250,250,210,0.1);
+      border-color: rgba(250,250,210,0.6);
+      color: var(--clr-cream);
+    }
+    .hero-avatar-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .hero-avatar-ring {
+      position: absolute;
+      inset: -24px;
+      border-radius: 50%;
+      border: 1px solid rgba(250,250,210,0.12);
+      animation: spin-slow 20s linear infinite;
+    }
+    .hero-avatar-ring::before {
+      content: '';
+      position: absolute;
+      top: -4px; left: 50%;
+      transform: translateX(-50%);
+      width: 8px; height: 8px;
+      background: var(--clr-warm);
+      border-radius: 50%;
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .hero-avatar {
+      width: clamp(220px, 30vw, 340px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(250,250,210,0.2);
+      box-shadow:
+        0 0 0 8px rgba(8,77,110,0.4),
+        0 40px 80px rgba(0,0,0,0.4);
+      position: relative;
+      z-index: 1;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+    }
+    .hero-stat-item { }
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--clr-cream);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .hero-stat-label {
+      font-size: 0.78rem;
+      color: rgba(250,250,210,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+    }
+
+    /* ──────────────────────────────────────────
+       SECTION TITLES
+    ────────────────────────────────────────── */
+    .section-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--clr-accent);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 2px;
+      background: var(--clr-accent);
+      border-radius: 2px;
+    }
+    .section-title {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-family: var(--font-display);
+      font-weight: 800;
+      color: var(--clr-deep);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+    .section-desc {
+      color: #5a6a72;
+      max-width: 520px;
+      font-weight: 300;
+      font-size: 1.05rem;
+    }
+
+    /* ──────────────────────────────────────────
+       ABOUT / FORMATION
+    ────────────────────────────────────────── */
+    #sobre { background: #fff; padding: 7rem 0; }
+
+    .info-card {
+      background: var(--clr-mist);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: transform var(--transition);
+    }
+    .info-card:hover { transform: translateY(-3px); }
+    .info-icon {
+      width: 48px; height: 48px;
+      background: var(--clr-deep);
+      color: var(--clr-cream);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .info-card-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8a9aaa;
+    }
+    .info-card-value {
+      font-weight: 500;
+      color: var(--clr-dark);
+      font-size: 0.95rem;
+    }
+    .info-card-value a {
+      color: var(--clr-deep);
+      text-decoration: none;
+    }
+    .info-card-value a:hover { text-decoration: underline; }
+
+    /* Formation timeline */
+    .formation-timeline { list-style: none; padding: 0; margin: 0; }
+    .formation-timeline li {
+      position: relative;
+      padding: 1.5rem 0 1.5rem 2.5rem;
+      border-left: 2px solid #e0eaef;
+    }
+    .formation-timeline li:last-child { padding-bottom: 0; }
+    .formation-timeline li::before {
+      content: '';
+      position: absolute;
+      left: -6px; top: 1.8rem;
+      width: 10px; height: 10px;
+      background: var(--clr-deep);
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 3px rgba(8,77,110,0.2);
+    }
+    .formation-degree {
+      font-weight: 700;
+      color: var(--clr-dark);
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+    .formation-institution {
+      font-size: 0.9rem;
+      color: var(--clr-accent);
+      margin-top: 0.2rem;
+      font-weight: 500;
+    }
+    .formation-period {
+      font-size: 0.78rem;
+      color: #aab;
+      margin-top: 0.25rem;
+      letter-spacing: 0.05em;
+      font-weight: 500;
+    }
+
+    /* Disciplines */
+    .discipline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--clr-mist);
+      border: 1px solid rgba(8,77,110,0.15);
+      color: var(--clr-forest);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.45rem 1rem;
+      border-radius: 100px;
+      transition: all var(--transition);
+    }
+    .discipline-pill:hover {
+      background: var(--clr-deep);
+      color: var(--clr-cream);
+      border-color: var(--clr-deep);
+    }
+
+    /* ──────────────────────────────────────────
+       PROJECTS
+    ────────────────────────────────────────── */
+    #projetos { background: var(--clr-sand); padding: 7rem 0; }
+
+    .project-card {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      transition: all var(--transition);
+      height: 100%;
+      border: 1px solid rgba(8,77,110,0.08);
+      display: flex;
+      flex-direction: column;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 60px rgba(8,77,110,0.15);
+      border-color: rgba(8,77,110,0.2);
+    }
+    .project-card-header {
+      padding: 2rem 2rem 1.5rem;
+      position: relative;
+    }
+    .project-number {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      color: rgba(8,77,110,0.06);
+      line-height: 1;
+      position: absolute;
+      right: 1.5rem;
+      top: 1rem;
+      font-style: italic;
+      pointer-events: none;
+    }
+    .project-icon-wrap {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+    }
+    .project-icon-1 { background: rgba(8,77,110,0.1); color: var(--clr-deep); }
+    .project-icon-2 { background: rgba(47,79,79,0.1); color: var(--clr-forest); }
+    .project-icon-3 { background: rgba(212,168,83,0.15); color: var(--clr-warm); }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--clr-dark);
+      margin-bottom: 0.25rem;
+    }
+    .project-tagline {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--clr-accent);
+      margin-bottom: 1rem;
+    }
+    .project-desc {
+      font-size: 0.96rem;
+      color: #6a7a82;
+      line-height: 1.7;
+      flex: 1;
+    }
+    .project-card-footer {
+      padding: 1.25rem 2rem;
+      border-top: 1px solid rgba(8,77,110,0.07);
+    }
+    .btn-project {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--clr-deep);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: all var(--transition);
+    }
+    .btn-project i { transition: transform var(--transition); }
+    .btn-project:hover { color: var(--clr-accent); }
+    .btn-project:hover i { transform: translateX(4px); }
+
+    /* ──────────────────────────────────────────
+       YOUTUBE / AULAS
+    ────────────────────────────────────────── */
+    #aulas { background: #fff; padding: 7rem 0; }
+
+    .playlist-block {
+      border: 1px solid rgba(8,77,110,0.1);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      margin-bottom: 2rem;
+      background: #fff;
+      box-shadow: 0 2px 16px rgba(8,77,110,0.06);
+    }
+    .playlist-header {
+      background: var(--clr-deep);
+      color: var(--clr-cream);
+      padding: 1.25rem 1.75rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: background var(--transition);
+      user-select: none;
+    }
+    .playlist-header:hover { background: var(--clr-mid); }
+    .playlist-header-icon {
+      width: 40px; height: 40px;
+      background: rgba(250,250,210,0.12);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .playlist-header-text { flex: 1; }
+    .playlist-header-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .playlist-header-meta {
+      font-size: 0.8rem;
+      color: rgba(250,250,210,0.55);
+      margin-top: 0.15rem;
+      font-weight: 400;
+    }
+    .playlist-chevron {
+      font-size: 1.1rem;
+      color: rgba(250,250,210,0.5);
+      transition: transform var(--transition);
+    }
+    .playlist-header[aria-expanded="true"] .playlist-chevron {
+      transform: rotate(180deg);
+    }
+    .playlist-body { padding: 1rem; }
+    .playlist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .video-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(8,77,110,0.1);
+      transition: all var(--transition);
+      background: var(--clr-mist);
+    }
+    .video-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(8,77,110,0.12);
+    }
+    .video-thumb {
+      position: relative;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      background: #0a1a24;
+      cursor: pointer;
+    }
+    .video-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .video-card:hover .video-thumb img { transform: scale(1.04); }
+    .video-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(8,77,110,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .video-card:hover .video-thumb-overlay { opacity: 1; }
+    .play-btn {
+      width: 52px; height: 52px;
+      background: var(--clr-cream);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--clr-deep);
+      font-size: 1.1rem;
+      transform: scale(0.8);
+      transition: transform var(--transition);
+      border: none;
+      cursor: pointer;
+    }
+    .video-card:hover .play-btn { transform: scale(1); }
+    .video-info {
+      padding: 0.9rem 1rem;
+    }
+    .video-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--clr-dark);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .video-link {
+      font-size: 0.8rem;
+      color: var(--clr-accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: 0.4rem;
+      font-weight: 600;
+    }
+    .video-link:hover { text-decoration: underline; }
+
+    /* Video modal embed */
+    .video-embed-wrap {
+      position: relative;
+      aspect-ratio: 16/9;
+      background: #000;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .video-embed-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
+
+    /* ──────────────────────────────────────────
+       GITHUB / LINKS
+    ────────────────────────────────────────── */
+    #links { background: var(--clr-deep); padding: 6rem 0; position: relative; overflow: hidden; }
+    #links::before {
+      content: '</>';
+      font-family: var(--font-display);
+      font-size: 18rem;
+      color: rgba(255,255,255,0.025);
+      position: absolute;
+      right: -2rem;
+      bottom: -4rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(250,250,210,0.08);
+      border: 1px solid rgba(250,250,210,0.15);
+      color: var(--clr-cream);
+      padding: 0.75rem 1.5rem;
+      border-radius: 100px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all var(--transition);
+    }
+    .link-chip:hover {
+      background: rgba(250,250,210,0.18);
+      border-color: rgba(250,250,210,0.4);
+      color: var(--clr-cream);
+      transform: translateY(-2px);
+    }
+    .link-chip i { font-size: 1rem; }
+
+    /* ──────────────────────────────────────────
+       FOOTER
+    ────────────────────────────────────────── */
+    footer {
+      background: var(--clr-dark);
+      color: rgba(250,250,210,0.45);
+      padding: 2.5rem 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    footer a { color: rgba(250,250,210,0.6); text-decoration: none; }
+    footer a:hover { color: var(--clr-cream); }
+
+    /* ──────────────────────────────────────────
+       SCROLL REVEAL ANIMATION
+    ────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ──────────────────────────────────────────
+       VIDEO MODAL
+    ────────────────────────────────────────── */
+    #videoModal .modal-content {
+      background: var(--clr-dark);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-xl);
+    }
+    #videoModal .modal-header {
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 1.25rem 1.5rem;
+    }
+    #videoModal .modal-title {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--clr-cream);
+    }
+    #videoModal .btn-close { filter: invert(1); }
+    #videoModal .modal-body { padding: 1.25rem 1.5rem 1.5rem; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero { padding: 6rem 0 4rem; min-height: auto; }
+      .hero-avatar-wrap { margin-bottom: 3rem; order: -1; }
+      .hero-avatar { width: 200px; }
+      .hero-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════ -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      Rafael <span>Zottesso</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projetos">Projetos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#aulas">Aulas</a></li>
+        <li class="nav-item"><a class="nav-link" href="#links">Contato</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<section class="hero" id="inicio">
+  <div class="container py-5">
+    <div class="row align-items-center g-5">
+
+      <div class="col-lg-7 order-2 order-lg-1">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Docente E.B.T.T. · IFPR
+        </div>
+        <h1 class="hero-title">
+          <em>Rafael</em> Henrique Dalegrave <em>Zottesso</em>
+        </h1>
+        <p class="hero-sub">
+          Professor de Informática no IFPR, mestre em Ciência da Computação pela UEM.
+          Desenvolvedor de soluções para gestão educacional e institucional.
+        </p>
+        <div class="hero-cta">
+          <a href="#projetos" class="btn-hero-primary">Ver Projetos</a>
+          <a href="#sobre" class="btn-hero-ghost">Conheça mais <i class="bi bi-arrow-down ms-1"></i></a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <div class="hero-stat-num">3</div>
+            <div class="hero-stat-label">Projetos Ativos</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-num">3+</div>
+            <div class="hero-stat-label">Playlists no YouTube</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-num">MSc.</div>
+            <div class="hero-stat-label">Ciência da Computação</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5 order-1 order-lg-2">
+        <div class="hero-avatar-wrap">
+          <div class="hero-avatar-ring"></div>
+          <img
+            src="https://avatars.githubusercontent.com/u/39135214?v=4"
+            alt="Rafael Zottesso"
+            class="hero-avatar"
+          />
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     SOBRE
+════════════════════════════════════════════ -->
+<section id="sobre">
+  <div class="container">
+
+    <div class="row g-5 mb-5">
+      <div class="col-lg-5">
+        <p class="section-eyebrow">Quem sou</p>
+        <h2 class="section-title">Docente &amp;<br />Desenvolvedor</h2>
+        <p class="section-desc">
+          Atuo como professor de Informação e Comunicação/Informática no IFPR,
+          com foco em Engenharia de Software, Programação Orientada a Objetos
+          e desenvolvimento Web. Construo ferramentas que resolvem problemas
+          reais no ambiente educacional e institucional.
+        </p>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-3">
+          <div class="col-sm-6 reveal">
+            <div class="info-card">
+              <div class="info-icon"><i class="bi bi-envelope-fill"></i></div>
+              <div>
+                <div class="info-card-label">E-mail</div>
+                <div class="info-card-value">
+                  <a href="mailto:rafael.zottesso@ifpr.edu.br">rafael.zottesso@ifpr.edu.br</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 reveal reveal-delay-1">
+            <div class="info-card">
+              <div class="info-icon"><i class="bi bi-globe2"></i></div>
+              <div>
+                <div class="info-card-label">Website</div>
+                <div class="info-card-value">
+                  <a href="https://www.zotts.com.br" target="_blank">www.zotts.com.br</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 reveal reveal-delay-2">
+            <div class="info-card">
+              <div class="info-icon"><i class="bi bi-mortarboard-fill"></i></div>
+              <div>
+                <div class="info-card-label">Lattes CNPq</div>
+                <div class="info-card-value">
+                  <a href="http://lattes.cnpq.br/0654156206572874" target="_blank">
+                    Ver currículo <i class="bi bi-arrow-up-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 reveal reveal-delay-3">
+            <div class="info-card">
+              <div class="info-icon"><i class="bi bi-github"></i></div>
+              <div>
+                <div class="info-card-label">GitHub</div>
+                <div class="info-card-value">
+                  <a href="https://github.com/rafaelzottesso" target="_blank">@rafaelzottesso</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-5">
+
+      <!-- Formation -->
+      <div class="col-lg-5 reveal">
+        <p class="section-eyebrow">Formação</p>
+        <h3 class="section-title" style="font-size:2rem;">Trajetória Acadêmica</h3>
+        <ul class="formation-timeline mt-4">
+          <li>
+            <div class="formation-degree">Mestrado em Ciência da Computação</div>
+            <div class="formation-institution">Universidade Estadual de Maringá — UEM</div>
+            <div class="formation-period">2013 – 2014</div>
+          </li>
+          <li>
+            <div class="formation-degree">Especialização em Desenvolvimento de Sistemas Web</div>
+            <div class="formation-institution">Universidade Estadual de Maringá — UEM (365h)</div>
+            <div class="formation-period">2012 – 2013</div>
+          </li>
+          <li>
+            <div class="formation-degree">MBA em Gestão Empresarial com foco em Marketing</div>
+            <div class="formation-institution">Centro Universitário UniFatecie (360h)</div>
+            <div class="formation-period">2008 – 2011</div>
+          </li>
+          <li>
+            <div class="formation-degree">Graduação em Sistemas de Informação</div>
+            <div class="formation-institution">Universidade Paranaense — UNIPAR</div>
+            <div class="formation-period">Concluído</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Disciplines -->
+      <div class="col-lg-7 reveal reveal-delay-1">
+        <p class="section-eyebrow">Ensino</p>
+        <h3 class="section-title" style="font-size:2rem;">Disciplinas que Leciona</h3>
+
+        <p class="fw-600 mt-4 mb-2" style="font-size:0.82rem;letter-spacing:.08em;text-transform:uppercase;color:#8a9aaa;font-weight:700;">
+          Engenharia de Software
+        </p>
+        <div class="d-flex flex-wrap gap-2 mb-4">
+          <span class="discipline-pill"><i class="bi bi-code-slash"></i> Novas Aplicações em Engenharia de Software</span>
+          <span class="discipline-pill"><i class="bi bi-diagram-3"></i> Algoritmos e Estruturas de Dados I</span>
+        </div>
+
+        <p class="fw-600 mb-2" style="font-size:0.82rem;letter-spacing:.08em;text-transform:uppercase;color:#8a9aaa;font-weight:700;">
+          Técnico em Informática Integrado
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <span class="discipline-pill"><i class="bi bi-box"></i> Programação Orientada a Objetos</span>
+          <span class="discipline-pill"><i class="bi bi-browser-chrome"></i> Programação para a Web</span>
+          <span class="discipline-pill"><i class="bi bi-cpu"></i> Tópicos Especiais em Tecnologia</span>
+        </div>
+
+        <div class="mt-4 p-3 rounded-3" style="background:var(--clr-mist);border-left:3px solid var(--clr-deep);">
+          <p class="mb-0" style="font-size:0.95rem;color:var(--clr-forest);">
+            <i class="bi bi-building me-2"></i>
+            <strong>IFPR</strong> — Instituto Federal do Paraná · Área: Informação e Comunicação / Informática
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     PROJETOS
+════════════════════════════════════════════ -->
+<section id="projetos">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="section-eyebrow justify-content-center">Software</p>
+      <h2 class="section-title">Projetos Desenvolvidos</h2>
+      <p class="section-desc mx-auto text-center">
+        Sistemas voltados para a gestão educacional e institucional, construídos com foco em usabilidade e eficiência.
+      </p>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- EstagIF -->
+      <div class="col-lg-4 reveal">
+        <div class="project-card">
+          <div class="project-card-header">
+            <div class="project-number">01</div>
+            <div class="project-icon-wrap project-icon-1">
+              <i class="bi bi-person-lines-fill"></i>
+            </div>
+            <div class="project-tagline">Gestão de Estágios</div>
+            <h3 class="project-title">EstagIF</h3>
+            <p class="project-desc">
+              Software voltado para a gestão de estágios obrigatórios e não obrigatórios
+              em instituições de ensino. Cada estágio possui um orientador e um estudante
+              vinculados, tornando o controle ágil e transparente.
+            </p>
+          </div>
+          <div class="project-card-footer">
+            <a href="https://estagio.zotts.com.br/" target="_blank" class="btn-project">
+              Acessar plataforma <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- TestAI -->
+      <div class="col-lg-4 reveal reveal-delay-1">
+        <div class="project-card">
+          <div class="project-card-header">
+            <div class="project-number">02</div>
+            <div class="project-icon-wrap project-icon-2">
+              <i class="bi bi-robot"></i>
+            </div>
+            <div class="project-tagline">IA para Educação</div>
+            <h3 class="project-title">TestAI</h3>
+            <p class="project-desc">
+              Plataforma de testes interativos conduzidos por inteligência artificial.
+              Professores criam, alunos realizam — a IA avalia com precisão e justiça,
+              gerando feedback personalizado para cada estudante.
+            </p>
+          </div>
+          <div class="project-card-footer">
+            <a href="https://testai.zotts.com.br/" target="_blank" class="btn-project">
+              Acessar plataforma <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CIAgenda -->
+      <div class="col-lg-4 reveal reveal-delay-2">
+        <div class="project-card">
+          <div class="project-card-header">
+            <div class="project-number">03</div>
+            <div class="project-icon-wrap project-icon-3">
+              <i class="bi bi-calendar2-week-fill"></i>
+            </div>
+            <div class="project-tagline">Gestão de Atividades e Frota</div>
+            <h3 class="project-title">CIAgenda</h3>
+            <p class="project-desc">
+              Plataforma moderna e integrada para o agendamento de eventos, alocação
+              de servidores e controle de diários de bordo de veículos, de forma
+              extremamente simples e eficiente.
+            </p>
+          </div>
+          <div class="project-card-footer">
+            <a href="https://www.ciagenda.zotts.com.br/" target="_blank" class="btn-project">
+              Acessar plataforma <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     AULAS / YOUTUBE
+════════════════════════════════════════════ -->
+<section id="aulas">
+  <div class="container">
+    <div class="row g-4 mb-5 align-items-end">
+      <div class="col-lg-6">
+        <p class="section-eyebrow">YouTube</p>
+        <h2 class="section-title">Playlists de Aulas</h2>
+        <p class="section-desc">
+          Conteúdos gravados para as disciplinas do IFPR. Clique em uma playlist
+          para expandir e assistir os vídeos.
+        </p>
+      </div>
+      <div class="col-lg-6 text-lg-end">
+        <a
+          href="https://www.youtube.com/@rafaelzottesso"
+          target="_blank"
+          class="btn-hero-primary"
+          style="display:inline-flex;align-items:center;gap:.5rem;"
+        >
+          <i class="bi bi-youtube"></i> Ver canal no YouTube
+        </a>
+      </div>
+    </div>
+
+    <!-- ─── Playlist 1 ─── -->
+    <div class="playlist-block reveal">
+      <div
+        class="playlist-header"
+        data-bs-toggle="collapse"
+        data-bs-target="#pl1"
+        aria-expanded="false"
+        aria-controls="pl1"
+      >
+        <div class="playlist-header-icon"><i class="bi bi-play-circle-fill"></i></div>
+        <div class="playlist-header-text">
+          <div class="playlist-header-title">Programação Orientada a Objetos</div>
+          <div class="playlist-header-meta">
+            <i class="bi bi-collection me-1"></i>Playlist · PLjv17QYEBJPqJKEp88Sdsgo3e5UZxTU-F
+          </div>
+        </div>
+        <i class="bi bi-chevron-down playlist-chevron"></i>
+      </div>
+      <div class="collapse" id="pl1">
+        <div class="playlist-body">
+          <div class="playlist-grid" id="grid-pl1">
+            <!-- Filled by JS -->
+          </div>
+          <div class="text-center mt-3">
+            <a href="https://www.youtube.com/playlist?list=PLjv17QYEBJPqJKEp88Sdsgo3e5UZxTU-F"
+               target="_blank" class="btn-project">
+              Ver playlist completa no YouTube <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Playlist 2 ─── -->
+    <div class="playlist-block reveal reveal-delay-1">
+      <div
+        class="playlist-header"
+        data-bs-toggle="collapse"
+        data-bs-target="#pl2"
+        aria-expanded="false"
+        aria-controls="pl2"
+      >
+        <div class="playlist-header-icon"><i class="bi bi-play-circle-fill"></i></div>
+        <div class="playlist-header-text">
+          <div class="playlist-header-title">Programação para a Web</div>
+          <div class="playlist-header-meta">
+            <i class="bi bi-collection me-1"></i>Playlist · PLjv17QYEBJPoT5ASQR7BFCUn8TgEkDg5S
+          </div>
+        </div>
+        <i class="bi bi-chevron-down playlist-chevron"></i>
+      </div>
+      <div class="collapse" id="pl2">
+        <div class="playlist-body">
+          <div class="playlist-grid" id="grid-pl2"></div>
+          <div class="text-center mt-3">
+            <a href="https://www.youtube.com/playlist?list=PLjv17QYEBJPoT5ASQR7BFCUn8TgEkDg5S"
+               target="_blank" class="btn-project">
+              Ver playlist completa no YouTube <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Playlist 3 ─── -->
+    <div class="playlist-block reveal reveal-delay-2">
+      <div
+        class="playlist-header"
+        data-bs-toggle="collapse"
+        data-bs-target="#pl3"
+        aria-expanded="false"
+        aria-controls="pl3"
+      >
+        <div class="playlist-header-icon"><i class="bi bi-play-circle-fill"></i></div>
+        <div class="playlist-header-text">
+          <div class="playlist-header-title">Algoritmos e Estruturas de Dados</div>
+          <div class="playlist-header-meta">
+            <i class="bi bi-collection me-1"></i>Playlist · PLjv17QYEBJPpd6nI-MXpIa4qR7prKfPQz
+          </div>
+        </div>
+        <i class="bi bi-chevron-down playlist-chevron"></i>
+      </div>
+      <div class="collapse" id="pl3">
+        <div class="playlist-body">
+          <div class="playlist-grid" id="grid-pl3"></div>
+          <div class="text-center mt-3">
+            <a href="https://www.youtube.com/playlist?list=PLjv17QYEBJPpd6nI-MXpIa4qR7prKfPQz"
+               target="_blank" class="btn-project">
+              Ver playlist completa no YouTube <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     LINKS / CONTATO
+════════════════════════════════════════════ -->
+<section id="links">
+  <div class="container text-center position-relative">
+    <p class="section-eyebrow justify-content-center" style="color:rgba(250,250,210,0.5);">
+      Encontre-me
+    </p>
+    <h2 class="section-title" style="color:var(--clr-cream);font-size:clamp(2.1rem,4vw,3.3rem);">
+      Links &amp; Contato
+    </h2>
+    <p class="section-desc mx-auto mb-5" style="color:rgba(250,250,210,0.55);font-size:1.05rem;">
+      Sem redes sociais — mas com presença ativa em projetos e conteúdo educacional.
+    </p>
+    <div class="d-flex flex-wrap gap-3 justify-content-center">
+      <a href="mailto:rafael.zottesso@ifpr.edu.br" class="link-chip">
+        <i class="bi bi-envelope-fill"></i> rafael.zottesso@ifpr.edu.br
+      </a>
+      <a href="https://www.zotts.com.br" target="_blank" class="link-chip">
+        <i class="bi bi-globe2"></i> www.zotts.com.br
+      </a>
+      <a href="https://github.com/rafaelzottesso" target="_blank" class="link-chip">
+        <i class="bi bi-github"></i> GitHub
+      </a>
+      <a href="http://lattes.cnpq.br/0654156206572874" target="_blank" class="link-chip">
+        <i class="bi bi-mortarboard-fill"></i> Currículo Lattes
+      </a>
+      <a href="https://www.youtube.com/playlist?list=PLjv17QYEBJPqJKEp88Sdsgo3e5UZxTU-F" target="_blank" class="link-chip">
+        <i class="bi bi-youtube"></i> YouTube
+      </a>
+    </div>
+
+    <div class="row g-4 mt-5 justify-content-center">
+      <div class="col-md-4 col-sm-6">
+        <a href="https://estagio.zotts.com.br/" target="_blank" class="link-chip d-flex justify-content-center py-3">
+          <i class="bi bi-person-lines-fill me-2"></i> EstagIF
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6">
+        <a href="https://testai.zotts.com.br/" target="_blank" class="link-chip d-flex justify-content-center py-3">
+          <i class="bi bi-robot me-2"></i> TestAI
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6">
+        <a href="https://www.ciagenda.zotts.com.br/" target="_blank" class="link-chip d-flex justify-content-center py-3">
+          <i class="bi bi-calendar2-week-fill me-2"></i> CIAgenda
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <p class="mb-1">
+      © 2025 Rafael Henrique Dalegrave Zottesso
+      &mdash; Docente E.B.T.T. · IFPR
+    </p>
+    <p class="mb-0">
+      <a href="https://www.zotts.com.br">zotts.com.br</a>
+    </p>
+  </div>
+</footer>
+
+
+<!-- VIDEO MODAL -->
+<div class="modal fade" id="videoModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="modal-title" id="videoModalTitle">Vídeo</span>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-3">
+        <div class="video-embed-wrap">
+          <iframe id="videoModalFrame" src="" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* ─────────────────────────────────────────────
+   SCROLL REVEAL
+───────────────────────────────────────────── */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObserver.observe(el));
+
+/* ─────────────────────────────────────────────
+   NAVBAR ACTIVE STATE
+───────────────────────────────────────────── */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+  });
+  navLinks.forEach(lnk => {
+    lnk.classList.remove('active');
+    if (lnk.getAttribute('href') === '#' + current) lnk.classList.add('active');
+  });
+});
+
+/* ─────────────────────────────────────────────
+   PLAYLIST VIDEO LOADER
+   Uses YouTube Data API v3 via noembed as fallback
+   Falls back to direct iframe embeds for each playlist
+───────────────────────────────────────────── */
+
+// Playlist configs
+const PLAYLISTS = [
+  {
+    id: 'PLjv17QYEBJPqJKEp88Sdsgo3e5UZxTU-F',
+    gridId: 'grid-pl1',
+    label: 'Programação Orientada a Objetos',
+  },
+  {
+    id: 'PLjv17QYEBJPoT5ASQR7BFCUn8TgEkDg5S',
+    gridId: 'grid-pl2',
+    label: 'Programação para a Web',
+  },
+  {
+    id: 'PLjv17QYEBJPpd6nI-MXpIa4qR7prKfPQz',
+    gridId: 'grid-pl3',
+    label: 'Algoritmos e Estruturas de Dados',
+  },
+];
+
+// Build a video card element
+function buildVideoCard(videoId, title) {
+  const thumbUrl = `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`;
+  const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
+  const card = document.createElement('div');
+  card.className = 'video-card';
+  card.innerHTML = `
+    <div class="video-thumb" data-id="${videoId}" data-title="${title.replace(/"/g, '&quot;')}">
+      <img src="${thumbUrl}" alt="${title}" loading="lazy" />
+      <div class="video-thumb-overlay">
+        <button class="play-btn" title="Assistir"><i class="bi bi-play-fill"></i></button>
+      </div>
+    </div>
+    <div class="video-info">
+      <div class="video-title">${title}</div>
+      <a href="${watchUrl}" target="_blank" class="video-link">
+        <i class="bi bi-youtube"></i> Assistir no YouTube
+      </a>
+    </div>
+  `;
+  // Click on thumb → open modal
+  card.querySelector('.video-thumb').addEventListener('click', function() {
+    openVideoModal(this.dataset.id, this.dataset.title);
+  });
+  return card;
+}
+
+// Open modal with embedded iframe
+const videoModal = new bootstrap.Modal(document.getElementById('videoModal'));
+const videoModalFrame = document.getElementById('videoModalFrame');
+const videoModalTitle = document.getElementById('videoModalTitle');
+
+document.getElementById('videoModal').addEventListener('hidden.bs.modal', () => {
+  videoModalFrame.src = '';
+});
+
+function openVideoModal(videoId, title) {
+  videoModalTitle.textContent = title;
+  videoModalFrame.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+  videoModal.show();
+}
+
+// Fetch playlist items via YouTube's public RSS/noembed hack
+// We'll use a CORS-friendly approach: fetch from a public proxy or noembed
+// Since we can't use the API key here, we'll use the YouTube RSS feed for each video
+// Alternative: load the playlist iframe and parse — instead we'll use a static embed approach
+
+async function loadPlaylist(playlist) {
+  const grid = document.getElementById(playlist.gridId);
+
+  // Try fetching via YouTube's internal feeds (no API key needed)
+  // YouTube exposes a public RSS for playlists
+  const rssUrl = `https://www.youtube.com/feeds/videos.xml?playlist_id=${playlist.id}`;
+
+  try {
+    const resp = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(rssUrl)}`);
+    if (!resp.ok) throw new Error('Feed fetch failed');
+    const data = await resp.json();
+    const parser = new DOMParser();
+    const xml = parser.parseFromString(data.contents, 'text/xml');
+    const entries = xml.querySelectorAll('entry');
+
+    if (entries.length === 0) throw new Error('No entries found');
+
+    entries.forEach((entry, idx) => {
+      const videoId = entry.querySelector('videoId')?.textContent
+                   || entry.querySelector('id')?.textContent?.split(':').pop();
+      const title   = entry.querySelector('title')?.textContent || `Vídeo ${idx + 1}`;
+      if (videoId) grid.appendChild(buildVideoCard(videoId, title));
+    });
+
+  } catch (err) {
+    // Fallback: show the embedded playlist in an iframe
+    console.warn('RSS fetch failed, showing embed fallback:', err);
+    grid.innerHTML = '';
+    const wrap = document.createElement('div');
+    wrap.className = 'video-embed-wrap';
+    wrap.style.borderRadius = '1rem';
+    wrap.style.overflow = 'hidden';
+    wrap.innerHTML = `<iframe src="https://www.youtube.com/embed/videoseries?list=${playlist.id}&rel=0" allowfullscreen></iframe>`;
+    grid.parentElement.insertBefore(wrap, grid);
+    grid.remove();
+  }
+}
+
+// Load playlists when accordion is first opened
+PLAYLISTS.forEach((pl, i) => {
+  const collapseEl = document.getElementById(`pl${i + 1}`);
+  let loaded = false;
+  collapseEl.addEventListener('show.bs.collapse', () => {
+    if (!loaded) {
+      loaded = true;
+      loadPlaylist(pl);
+    }
+  });
+});
+</script>
+
+</body>
+</html>
